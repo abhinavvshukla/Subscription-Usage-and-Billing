@@ -1,0 +1,32 @@
+create TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+create TABLE plans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    monthlyQuota INT NOT NULL,
+    extraChargePerUnit DECIMAL(10,2) NOT NULL
+);
+
+create TABLE subscriptions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    userId INT,
+    planId INT,
+    startDate DATE NOT NULL,
+    isActive BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (userId) REFERENCES user(id),
+    FOREIGN KEY (planId) REFERENCES plans(id)
+)
+
+create TABLE usageRecords (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    userId INT,
+    action VARCHAR(100),
+    usedUnits INT NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (userId) REFERENCES USERS(id)
+);
+
+CREATE INDEX idx_user_Date ON usageRecords(userId, createdAt);
